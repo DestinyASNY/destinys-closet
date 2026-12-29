@@ -28,7 +28,19 @@ export default defineConfig({
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,png,svg,ico,webmanifest}']
+        globPatterns: ['**/*.{js,mjs,css,html,png,svg,ico,webmanifest}'],
+        maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
+        // Model for background removal: downloaded once, then available offline
+        runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/staticimgly\.com\//,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'background-removal-model',
+              cacheableResponse: { statuses: [200] }
+            }
+          }
+        ]
       }
     })
   ]

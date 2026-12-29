@@ -22,6 +22,109 @@ body {
 body {
   min-height: 100dvh;
   overscroll-behavior: none;
-  user-select: none;
-  -webkit-user-select: none;
+}
+
+/* Touch-friendly form controls, shared by all screens */
+button,
+input,
+select,
+.button {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+.button,
+select,
+input[type='text'],
+input[type='search'] {
+  min-height: 3rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #cbbcae;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+button,
+.button,
+select {
+  cursor: pointer;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+}
+
+.button:focus-within {
+  outline: 2px solid #3b2f2a;
+}
+
+.primary {
+  border-color: #3b2f2a;
+  background: #3b2f2a;
+  color: #fff;
+}
+
+.danger {
+  border-color: #9b2c1f;
+  color: #9b2c1f;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 0.25rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 1rem;
+  border: 1px solid #cbbcae;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.chip input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: #3b2f2a;
+}
+
+.error {
+  color: #9b2c1f;
 }
