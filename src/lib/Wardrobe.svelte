@@ -10,10 +10,12 @@
   let {
     items,
     onopen,
+    oncamera,
     onphoto
   }: {
     items: Item[];
     onopen: (item: Item) => void;
+    oncamera: () => void;
     onphoto: (file: File) => void;
   } = $props();
 
@@ -51,10 +53,7 @@
 </script>
 
 <div class="row">
-  <label class="button primary">
-    Fotografieren
-    <input class="hidden" type="file" accept="image/*" capture="environment" onchange={picked} />
-  </label>
+  <button type="button" class="primary" onclick={oncamera}>Fotografieren</button>
   <label class="button">
     Foto importieren
     <input class="hidden" type="file" accept="image/*" onchange={picked} />

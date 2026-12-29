@@ -1,5 +1,6 @@
 <script lang="ts">
   import Backup from './lib/Backup.svelte';
+  import Camera from './lib/Camera.svelte';
   import { repository } from './lib/data';
   import ItemEditor from './lib/ItemEditor.svelte';
   import type { Item } from './lib/model';
@@ -8,6 +9,7 @@
   type View =
     | { name: 'wardrobe' }
     | { name: 'backup' }
+    | { name: 'camera' }
     | { name: 'editor'; item?: Item; photo?: File };
 
   let view = $state.raw<View>({ name: 'wardrobe' });
@@ -65,12 +67,15 @@
     <p class="error">Der Speicher kann nicht geöffnet werden. Bitte starte die App neu.</p>
   {:else if view.name === 'editor'}
     <ItemEditor item={view.item} photo={view.photo} ondone={back} />
+  {:else if view.name === 'camera'}
+    <Camera onphoto={(photo) => open({ name: 'editor', photo })} />
   {:else if view.name === 'backup'}
     <Backup {items} onchanged={refresh} />
   {:else if loaded}
     <Wardrobe
       {items}
       onopen={(item) => open({ name: 'editor', item })}
+      oncamera={() => open({ name: 'camera' })}
       onphoto={(photo) => open({ name: 'editor', photo })}
     />
   {/if}

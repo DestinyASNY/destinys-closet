@@ -30,7 +30,7 @@ npm run build
 Die installierte App aktualisiert sich selbst: mit WLAN öffnen, kurz warten, schließen und erneut öffnen.
 
 1. **Sicherung → Modell jetzt laden** antippen (einmalig, im WLAN).
-2. **Fotografieren**: ein Kleidungsstück vor ruhigem, hellem Hintergrund aufnehmen. Es wird freigestellt. Kategorie wählen und speichern.
+2. **Fotografieren**: beim ersten Mal den Kamerazugriff erlauben, ein Kleidungsstück vor ruhigem, hellem Hintergrund aufnehmen und **Auslösen**. Es wird freigestellt. Kategorie wählen und speichern.
 3. **Foto importieren** mit einem Bild aus der Galerie ausprobieren.
 4. Ein Teil antippen, ändern, speichern. Ein Teil löschen.
 5. Filter und Suche ausprobieren. Die Android-Zurück-Taste führt zum Schrank.
