@@ -1,0 +1,10 @@
+import './app.css';
+import { mount } from 'svelte';
+import App from './App.svelte';
+
+const target = document.getElementById('app');
+if (!target) {
+  throw new Error('Startelement #app fehlt in index.html');
+}
+
+mount(App, { target });
